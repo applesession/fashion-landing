@@ -1,0 +1,117 @@
+.cursor-root {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 500;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.cursor-root.is-visible {
+    opacity: 1;
+}
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) translate(-50%, -50%) scale(var(--cursor-scale, 1));
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+}
+
+.cursor-ring {
+    width: 34px;
+    height: 34px;
+}
+
+.cursor-dot::before,
+.cursor-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    transform: scale(var(--cursor-visual-scale, 1));
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease;
+    will-change: transform, background-color, border-color;
+}
+
+.cursor-dot::before {
+    background: rgba(10, 10, 10, 0.9);
+}
+
+.cursor-ring::before {
+    border-radius: 50%;
+    border: 1px solid rgba(10, 10, 10, 0.48);
+    background: rgba(248, 248, 246, 0.08);
+    backdrop-filter: blur(1px);
+}
+
+body.custom-cursor-enabled,
+body.custom-cursor-enabled * {
+    cursor: none !important;
+}
+
+body.custom-cursor-enabled .cursor-root.is-hovering .cursor-ring {
+    --cursor-scale: 1.45;
+}
+
+body.custom-cursor-enabled .cursor-root.is-hovering .cursor-ring::before {
+    border-color: rgba(10, 10, 10, 0.82);
+    background: rgba(10, 10, 10, 0.08);
+    --cursor-visual-scale: 1.45;
+}
+
+body.custom-cursor-enabled .cursor-root.is-hovering .cursor-dot {
+    --cursor-scale: 0.82;
+}
+
+body.custom-cursor-enabled .cursor-root.is-hovering .cursor-dot::before {
+    --cursor-visual-scale: 0.82;
+}
+
+body.custom-cursor-enabled .cursor-root.is-pressed .cursor-ring {
+    --cursor-scale: 1.1;
+}
+
+body.custom-cursor-enabled .cursor-root.is-pressed .cursor-ring::before {
+    --cursor-visual-scale: 1.1;
+}
+
+body.custom-cursor-enabled .cursor-root.is-pressed .cursor-dot {
+    --cursor-scale: 1.25;
+}
+
+body.custom-cursor-enabled .cursor-root.is-pressed .cursor-dot::before {
+    --cursor-visual-scale: 1.25;
+}
+
+body.custom-cursor-enabled .cursor-root.is-button-hover .cursor-ring::before {
+    animation: cursor-button-bloom 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cursor-button-bloom {
+    0% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.72);
+    }
+    100% {
+        transform: scale(1.45);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-root {
+        display: none;
+    }
+}

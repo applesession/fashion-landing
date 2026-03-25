@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBLIVION | Catalog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Syncopate:wght@400;700&display=swap');
+
+        :root {
+            --bg: #F8F8F6;
+            --fg: #0A0A0A;
+            --accent: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 2.5rem 4rem;
+            align-items: center;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            z-index: 100;
+            background: rgba(248, 248, 246, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header {
+            padding: 12rem 4rem 4rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 5rem;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            margin-top: 1rem;
+            color: var(--accent);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .catalog {
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 4rem 2rem;
+        }
+
+        .item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-img-wrapper {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            background: #eee;
+            position: relative;
+        }
+
+        .item-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .item-img-wrapper:hover .item-img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .item-details {
+            padding-top: 1.5rem;
+            border-top: 1px solid #ddd;
+            margin-top: 1.5rem;
+        }
+
+        footer {
+            padding: 6rem 4rem;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 900px) {
+            nav { padding: 1.5rem 2rem; }
+            nav ul { display: none; }
+            .nav-actions .catalog-link { display: none; }
+            .header { padding: 8rem 2rem 2rem; }
+            .header h1 { font-size: clamp(2.8rem, 15vw, 5rem); }
+            .catalog {
+                padding: 2rem;
+                grid-template-columns: 1fr;
+            }
+            footer {
+                padding: 4rem 2rem;
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="cursor.css">
+    <link rel="stylesheet" href="quick-view.css">
+    <script src="cart.js" defer></script>
+    <script src="cursor.js" defer></script>
+    <script src="quick-view.js" defer></script>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Shop</a></li>
+            <li>Campaign</li>
+        </ul>
+        <a href="index.html" class="logo">OBLIVION</a>
+        <div class="nav-actions">
+            <a href="catalog.html" class="catalog-link">Catalog</a>
+            <button type="button" class="cart-trigger" data-cart-trigger>
+                Cart
+                <span class="cart-trigger__count" data-cart-count>0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="header">
+        <h1>Season 26</h1>
+        <p>The complete collection. Minimalist silhouettes, brutalist proportions, and uncompromised textures.</p>
+    </div>
+
+    <div class="catalog">
+        <div class="item" data-product-card data-product-id="oversized-bomber-jacket">
+            <div class="item-img-wrapper">
+                <img src="./assets/bomber.png" alt="Oversized Bomber" class="item-img">
+            </div>
+            <div class="item-details">
+                <div class="item-copy">
+                    <div class="item-title">
+                        <span class="item-name">Oversized Bomber Jacket</span>
+                        <span class="item-price">$1,450</span>
+                    </div>
+                    <div class="product-actions">
+                        <button type="button" class="add-to-cart" data-add-to-cart data-product-id="oversized-bomber-jacket">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="item" data-product-card data-product-id="oversized-hoodie">
+            <div class="item-img-wrapper">
+                <img src="./assets/hoodie.png" alt="Oversized Hoodie" class="item-img">
+            </div>
+            <div class="item-details">
+                <div class="item-copy">
+                    <div class="item-title">
+                        <span class="item-name">Oversized Hoodie</span>
+                        <span class="item-price">$850</span>
+                    </div>
+                    <div class="product-actions">
+                        <button type="button" class="add-to-cart" data-add-to-cart data-product-id="oversized-hoodie">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="item" data-product-card data-product-id="flared-jeans">
+            <div class="item-img-wrapper">
+                <img src="./assets/jeans.png" alt="Flared Jeans" class="item-img">
+            </div>
+            <div class="item-details">
+                <div class="item-copy">
+                    <div class="item-title">
+                        <span class="item-name">Flared Jeans</span>
+                        <span class="item-price">$1,100</span>
+                    </div>
+                    <div class="product-actions">
+                        <button type="button" class="add-to-cart" data-add-to-cart data-product-id="flared-jeans">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="item" data-product-card data-product-id="model-tshirt">
+            <div class="item-img-wrapper">
+                <img src="./assets/tshirt.png" alt="Model T-Shirt" class="item-img">
+            </div>
+            <div class="item-details">
+                <div class="item-copy">
+                    <div class="item-title">
+                        <span class="item-name">Model T-Shirt</span>
+                        <span class="item-price">$450</span>
+                    </div>
+                    <div class="product-actions">
+                        <button type="button" class="add-to-cart" data-add-to-cart data-product-id="model-tshirt">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="item" data-product-card data-product-id="avant-cap">
+            <div class="item-img-wrapper" style="display: flex; align-items: center; justify-content: center; background-color: #1a1a1a; color: #444; font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 2px; text-align: center;">
+                NO IMAGE<br>AVAILABLE
+            </div>
+            <div class="item-details">
+                <div class="item-copy">
+                    <div class="item-title">
+                        <span class="item-name">Brutalist Cap</span>
+                        <span class="item-price">$290</span>
+                    </div>
+                    <div class="product-actions">
+                        <button type="button" class="add-to-cart" data-add-to-cart data-product-id="avant-cap">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="item" data-product-card data-product-id="structured-tote">
+            <div class="item-img-wrapper" style="display: flex; align-items: center; justify-content: center; background-color: #1a1a1a; color: #444; font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 2px; text-align: center;">
+                NO IMAGE<br>AVAILABLE
+            </div>
+            <div class="item-details">
+                <div class="item-copy">
+                    <div class="item-title">
+                        <span class="item-name">Structured Leather Tote</span>
+                        <span class="item-price">$1,850</span>
+                    </div>
+                    <div class="product-actions">
+                        <button type="button" class="add-to-cart" data-add-to-cart data-product-id="structured-tote">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-overlay" data-cart-overlay></div>
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-labelledby="cart-title">
+        <div class="cart-header">
+            <h2 class="cart-title" id="cart-title">Cart</h2>
+            <button type="button" class="cart-close" data-cart-close aria-label="Close cart">X</button>
+        </div>
+        <div class="cart-items" data-cart-items></div>
+        <div class="cart-summary">
+            <div class="cart-summary__row">
+                <span class="cart-summary__label">Subtotal</span>
+                <span data-cart-subtotal>$0</span>
+            </div>
+            <button type="button" class="cart-summary__cta">Proceed to Checkout</button>
+            <button type="button" class="cart-summary__clear" data-cart-clear>Clear Cart</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div>&copy; 2026 OBLIVION</div>
+        <div>Terms &amp; Conditions</div>
+    </footer>
+</body>
+</html>
