@@ -1,390 +1,552 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
     <title>OBLIVION | Avant-Garde Fashion</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Syncopate:wght@400;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Syncopate:wght@400;700&display=swap');
 
-        :root {
-            --bg: #F8F8F6;
-            --fg: #0A0A0A;
-            --accent: #777;
+      :root {
+        --bg: #f8f8f6;
+        --fg: #0a0a0a;
+        --accent: #777;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+        background-color: var(--bg);
+        color: var(--fg);
+        overflow-x: hidden;
+      }
+
+      * {
+        cursor: crosshair;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 2.5rem 4rem;
+        align-items: center;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        z-index: 100;
+        mix-blend-mode: difference;
+        color: #fff;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 3rem;
+      }
+
+      nav a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      nav .logo {
+        font-family: 'Syncopate', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -2px;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .nav-link {
+        transition: opacity 0.3s ease;
+      }
+
+      .nav-link:hover {
+        opacity: 0.72;
+      }
+
+      nav .cart-trigger:hover {
+        background: #fff;
+        color: #000;
+        border-color: #fff;
+      }
+
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .hero-text {
+        position: absolute;
+        font-family: 'Syncopate', sans-serif;
+        font-size: clamp(4rem, 13vw, 16rem);
+        font-weight: 700;
+        line-height: 0.8;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: -0.05em;
+        z-index: 2;
+        pointer-events: none;
+        mix-blend-mode: difference;
+        color: #fff;
+      }
+
+      .hero-img-container {
+        width: 32vw;
+        height: 70vh;
+        overflow: hidden;
+        z-index: 1;
+        background: #e0e0e0;
+      }
+
+      .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.1);
+        transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+
+      .hero-img-container:hover .hero-img {
+        transform: scale(1.03);
+      }
+
+      .cta {
+        position: absolute;
+        bottom: 8%;
+        padding: 1rem 3rem;
+        border: 1px solid var(--fg);
+        background: transparent;
+        color: inherit;
+        font-family: inherit;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        transition: all 0.4s ease;
+        z-index: 10;
+      }
+
+      .cta:hover {
+        background: var(--fg);
+        color: var(--bg);
+        padding: 1rem 4rem;
+      }
+
+      .marquee {
+        background: var(--fg);
+        color: var(--bg);
+        padding: 1.5rem 0;
+        white-space: nowrap;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        font-family: 'Syncopate', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 1.5rem;
+        letter-spacing: 5px;
+      }
+
+      .marquee-content {
+        display: inline-block;
+        animation: scroll 25s linear infinite;
+      }
+
+      .marquee-content span {
+        padding: 0 4rem;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
         }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: var(--bg);
-            color: var(--fg);
-            overflow-x: hidden;
+        100% {
+          transform: translateX(-50%);
         }
+      }
 
-        * { cursor: crosshair; }
+      .collection {
+        padding: 10rem 4rem;
+      }
 
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            padding: 2.5rem 4rem;
-            align-items: center;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            z-index: 100;
-            mix-blend-mode: difference;
-            color: #fff;
+      .col-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 6rem;
+        gap: 2rem;
+      }
+
+      .collection-title {
+        font-family: 'Syncopate', sans-serif;
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 700;
+        text-transform: uppercase;
+        line-height: 1;
+        letter-spacing: -2px;
+      }
+
+      .col-desc {
+        max-width: 320px;
+        font-size: 0.95rem;
+        color: var(--accent);
+        line-height: 1.6;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 4rem;
+      }
+
+      .item {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      @media (min-width: 900px) {
+        .item:nth-child(2) {
+          transform: translateY(6rem);
         }
+      }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 3rem;
-        }
+      .item-img-wrapper {
+        width: 100%;
+        height: clamp(400px, 50vw, 650px);
+        overflow: hidden;
+        background: #eee;
+      }
 
-        nav a {
-            color: inherit;
-            text-decoration: none;
-        }
+      .item-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%);
+        transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+      }
 
-        nav .logo {
-            font-family: 'Syncopate', sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -2px;
-        }
+      .item-img-wrapper:hover .item-img {
+        filter: grayscale(0%);
+        transform: scale(1.05);
+      }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
+      .item-details {
+        margin-top: 1.5rem;
+        border-top: 1px solid #ddd;
+        padding-top: 1rem;
+      }
 
-        .nav-link {
-            transition: opacity 0.3s ease;
-        }
+      footer {
+        padding: 6rem 4rem;
+        border-top: 1px solid #ddd;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
 
-        .nav-link:hover {
-            opacity: 0.72;
-        }
-
-        nav .cart-trigger:hover {
-            background: #fff;
-            color: #000;
-            border-color: #fff;
-        }
-
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .hero-text {
-            position: absolute;
-            font-family: 'Syncopate', sans-serif;
-            font-size: clamp(4rem, 13vw, 16rem);
-            font-weight: 700;
-            line-height: 0.8;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: -0.05em;
-            z-index: 2;
-            pointer-events: none;
-            mix-blend-mode: difference;
-            color: #fff;
-        }
-
+      @media (max-width: 900px) {
         .hero-img-container {
-            width: 32vw;
-            height: 70vh;
-            overflow: hidden;
-            z-index: 1;
-            background: #e0e0e0;
+          width: 80vw;
+          height: 60vh;
         }
-
-        .hero-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(100%) contrast(1.1);
-            transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        nav {
+          padding: 1.5rem 2rem;
         }
-
-        .hero-img-container:hover .hero-img {
-            transform: scale(1.03);
+        nav ul {
+          display: none;
         }
-
-        .cta {
-            position: absolute;
-            bottom: 8%;
-            padding: 1rem 3rem;
-            border: 1px solid var(--fg);
-            background: transparent;
-            color: inherit;
-            font-family: inherit;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            transition: all 0.4s ease;
-            z-index: 10;
+        .nav-actions .catalog-link {
+          display: none;
         }
-
-        .cta:hover {
-            background: var(--fg);
-            color: var(--bg);
-            padding: 1rem 4rem;
+        .collection {
+          padding: 7rem 2rem;
         }
-
-        .marquee {
-            background: var(--fg);
-            color: var(--bg);
-            padding: 1.5rem 0;
-            white-space: nowrap;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            font-family: 'Syncopate', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 1.5rem;
-            letter-spacing: 5px;
-        }
-
-        .marquee-content {
-            display: inline-block;
-            animation: scroll 25s linear infinite;
-        }
-
-        .marquee-content span { padding: 0 4rem; }
-
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .collection { padding: 10rem 4rem; }
-
         .col-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 6rem;
-            gap: 2rem;
+          flex-direction: column;
+          align-items: flex-start;
+          margin-bottom: 4rem;
         }
-
-        .collection-title {
-            font-family: 'Syncopate', sans-serif;
-            font-size: clamp(2rem, 5vw, 4rem);
-            font-weight: 700;
-            text-transform: uppercase;
-            line-height: 1;
-            letter-spacing: -2px;
-        }
-
-        .col-desc {
-            max-width: 320px;
-            font-size: 0.95rem;
-            color: var(--accent);
-            line-height: 1.6;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 4rem;
-        }
-
-        .item {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        @media (min-width: 900px) {
-            .item:nth-child(2) { transform: translateY(6rem); }
-        }
-
-        .item-img-wrapper {
-            width: 100%;
-            height: clamp(400px, 50vw, 650px);
-            overflow: hidden;
-            background: #eee;
-        }
-
-        .item-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(100%);
-            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
-        }
-
-        .item-img-wrapper:hover .item-img {
-            filter: grayscale(0%);
-            transform: scale(1.05);
-        }
-
-        .item-details {
-            margin-top: 1.5rem;
-            border-top: 1px solid #ddd;
-            padding-top: 1rem;
-        }
-
         footer {
-            padding: 6rem 4rem;
-            border-top: 1px solid #ddd;
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 1px;
+          padding: 4rem 2rem;
+          flex-direction: column;
         }
-
-        @media (max-width: 900px) {
-            .hero-img-container { width: 80vw; height: 60vh; }
-            nav { padding: 1.5rem 2rem; }
-            nav ul { display: none; }
-            .nav-actions .catalog-link { display: none; }
-            .collection { padding: 7rem 2rem; }
-            .col-header { flex-direction: column; align-items: flex-start; margin-bottom: 4rem; }
-            footer { padding: 4rem 2rem; flex-direction: column; }
-        }
+      }
     </style>
-    <link rel="stylesheet" href="cart.css">
-    <link rel="stylesheet" href="cursor.css">
-    <link rel="stylesheet" href="quick-view.css">
-    <script src="cart.js" defer></script>
-    <script src="cursor.js" defer></script>
-    <script src="quick-view.js" defer></script>
-</head>
-<body>
+    <link
+      rel="stylesheet"
+      href="cart.css"
+    />
+    <link
+      rel="stylesheet"
+      href="cursor.css"
+    />
+    <link
+      rel="stylesheet"
+      href="quick-view.css"
+    />
+    <script
+      src="cart.js"
+      defer
+    ></script>
+    <script
+      src="cursor.js"
+      defer
+    ></script>
+    <script
+      src="quick-view.js"
+      defer
+    ></script>
+  </head>
+  <body>
     <nav>
-        <ul>
-            <li><a href="index.html" class="nav-link">Shop</a></li>
-            <li>Campaign</li>
-        </ul>
-        <a href="index.html" class="logo">OBLIVION</a>
-        <div class="nav-actions">
-            <a href="catalog.html" class="nav-link catalog-link">Catalog</a>
-            <button type="button" class="cart-trigger" data-cart-trigger>
-                Cart
-                <span class="cart-trigger__count" data-cart-count>0</span>
-            </button>
-        </div>
+      <ul>
+        <li>
+          <a
+            href="index.html"
+            class="nav-link"
+            >Shop</a
+          >
+        </li>
+        <li>Campaign</li>
+      </ul>
+      <a
+        href="index.html"
+        class="logo"
+        >OBLIVION</a
+      >
+      <div class="nav-actions">
+        <a
+          href="catalog.html"
+          class="nav-link catalog-link"
+          >Catalog</a
+        >
+        <button
+          type="button"
+          class="cart-trigger"
+          data-cart-trigger
+        >
+          Cart
+          <span
+            class="cart-trigger__count"
+            data-cart-count
+            >0</span
+          >
+        </button>
+      </div>
     </nav>
 
     <div class="hero">
-        <div class="hero-img-container">
-            <img src="https://images.unsplash.com/photo-1549062572-544a64fb0c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Avant-garde look" class="hero-img">
-        </div>
-        <div class="hero-text">NEW<br>FORM</div>
-        <a href="catalog.html" class="cta">Explore SS26</a>
+      <div class="hero-img-container">
+        <img
+          src="./assets/banner"
+          alt="Avant-garde look"
+          class="hero-img"
+        />
+      </div>
+      <div class="hero-text">NEW<br />FORM</div>
+      <a
+        href="catalog.html"
+        class="cta"
+        >Explore SS26</a
+      >
     </div>
 
     <div class="marquee">
-        <div class="marquee-content">
-            <span>RADICAL PROPORTIONS</span><span>&bull;</span>
-            <span>MINIMALIST ETHOS</span><span>&bull;</span>
-            <span>BRUTALIST APPROACH</span><span>&bull;</span>
-            <span>SPRING SUMMER 26</span><span>&bull;</span>
-            <span>RADICAL PROPORTIONS</span><span>&bull;</span>
-            <span>MINIMALIST ETHOS</span><span>&bull;</span>
-            <span>BRUTALIST APPROACH</span><span>&bull;</span>
-            <span>SPRING SUMMER 26</span><span>&bull;</span>
-        </div>
+      <div class="marquee-content">
+        <span>RADICAL PROPORTIONS</span><span>&bull;</span> <span>MINIMALIST ETHOS</span><span>&bull;</span>
+        <span>BRUTALIST APPROACH</span><span>&bull;</span> <span>SPRING SUMMER 26</span><span>&bull;</span>
+        <span>RADICAL PROPORTIONS</span><span>&bull;</span> <span>MINIMALIST ETHOS</span><span>&bull;</span>
+        <span>BRUTALIST APPROACH</span><span>&bull;</span> <span>SPRING SUMMER 26</span><span>&bull;</span>
+      </div>
     </div>
 
     <div class="collection">
-        <div class="col-header">
-            <h2 class="collection-title">Core<br>Silhouettes</h2>
-            <div class="col-desc">Redefining modern luxury through deconstructed forms and stark minimalism. Inspired by the void.</div>
+      <div class="col-header">
+        <h2 class="collection-title">Core<br />Silhouettes</h2>
+        <div class="col-desc">
+          Redefining modern luxury through deconstructed forms and stark minimalism. Inspired by the void.
         </div>
+      </div>
 
-        <div class="grid">
-            <div class="item" data-product-card data-product-id="oversized-hoodie">
-                <div class="item-img-wrapper">
-                    <img src="./assets/hoodie.png" alt="Oversized Hoodie" class="item-img">
-                </div>
-                <div class="item-details">
-                    <div class="item-copy">
-                        <div class="item-title">
-                            <span class="item-name">Oversized Hoodie</span>
-                            <span class="item-price">$850</span>
-                        </div>
-                        <div class="product-actions">
-                            <button type="button" class="add-to-cart" data-add-to-cart data-product-id="oversized-hoodie">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
+      <div class="grid">
+        <div
+          class="item"
+          data-product-card
+          data-product-id="oversized-hoodie"
+        >
+          <div class="item-img-wrapper">
+            <img
+              src="./assets/hoodie.png"
+              alt="Oversized Hoodie"
+              class="item-img"
+            />
+          </div>
+          <div class="item-details">
+            <div class="item-copy">
+              <div class="item-title">
+                <span class="item-name">Oversized Hoodie</span>
+                <span class="item-price">$850</span>
+              </div>
+              <div class="product-actions">
+                <button
+                  type="button"
+                  class="add-to-cart"
+                  data-add-to-cart
+                  data-product-id="oversized-hoodie"
+                >
+                  Add to Cart
+                </button>
+              </div>
             </div>
-            <div class="item" data-product-card data-product-id="flared-jeans">
-                <div class="item-img-wrapper">
-                    <img src="./assets/jeans.png" alt="Flared Jeans" class="item-img">
-                </div>
-                <div class="item-details">
-                    <div class="item-copy">
-                        <div class="item-title">
-                            <span class="item-name">Flared Jeans</span>
-                            <span class="item-price">$1,100</span>
-                        </div>
-                        <div class="product-actions">
-                            <button type="button" class="add-to-cart" data-add-to-cart data-product-id="flared-jeans">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="item" data-product-card data-product-id="model-tshirt">
-                <div class="item-img-wrapper">
-                    <img src="./assets/tshirt.png" alt="Model T-Shirt" class="item-img">
-                </div>
-                <div class="item-details">
-                    <div class="item-copy">
-                        <div class="item-title">
-                            <span class="item-name">Model T-Shirt</span>
-                            <span class="item-price">$450</span>
-                        </div>
-                        <div class="product-actions">
-                            <button type="button" class="add-to-cart" data-add-to-cart data-product-id="model-tshirt">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+        <div
+          class="item"
+          data-product-card
+          data-product-id="flared-jeans"
+        >
+          <div class="item-img-wrapper">
+            <img
+              src="./assets/jeans.png"
+              alt="Flared Jeans"
+              class="item-img"
+            />
+          </div>
+          <div class="item-details">
+            <div class="item-copy">
+              <div class="item-title">
+                <span class="item-name">Flared Jeans</span>
+                <span class="item-price">$1,100</span>
+              </div>
+              <div class="product-actions">
+                <button
+                  type="button"
+                  class="add-to-cart"
+                  data-add-to-cart
+                  data-product-id="flared-jeans"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="item"
+          data-product-card
+          data-product-id="model-tshirt"
+        >
+          <div class="item-img-wrapper">
+            <img
+              src="./assets/tshirt.png"
+              alt="Model T-Shirt"
+              class="item-img"
+            />
+          </div>
+          <div class="item-details">
+            <div class="item-copy">
+              <div class="item-title">
+                <span class="item-name">Model T-Shirt</span>
+                <span class="item-price">$450</span>
+              </div>
+              <div class="product-actions">
+                <button
+                  type="button"
+                  class="add-to-cart"
+                  data-add-to-cart
+                  data-product-id="model-tshirt"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="cart-overlay" data-cart-overlay></div>
-    <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-labelledby="cart-title">
-        <div class="cart-header">
-            <h2 class="cart-title" id="cart-title">Cart</h2>
-            <button type="button" class="cart-close" data-cart-close aria-label="Close cart">X</button>
+    <div
+      class="cart-overlay"
+      data-cart-overlay
+    ></div>
+    <aside
+      class="cart-drawer"
+      data-cart-drawer
+      aria-hidden="true"
+      aria-labelledby="cart-title"
+    >
+      <div class="cart-header">
+        <h2
+          class="cart-title"
+          id="cart-title"
+        >
+          Cart
+        </h2>
+        <button
+          type="button"
+          class="cart-close"
+          data-cart-close
+          aria-label="Close cart"
+        >
+          X
+        </button>
+      </div>
+      <div
+        class="cart-items"
+        data-cart-items
+      ></div>
+      <div class="cart-summary">
+        <div class="cart-summary__row">
+          <span class="cart-summary__label">Subtotal</span>
+          <span data-cart-subtotal>$0</span>
         </div>
-        <div class="cart-items" data-cart-items></div>
-        <div class="cart-summary">
-            <div class="cart-summary__row">
-                <span class="cart-summary__label">Subtotal</span>
-                <span data-cart-subtotal>$0</span>
-            </div>
-            <button type="button" class="cart-summary__cta">Proceed to Checkout</button>
-            <button type="button" class="cart-summary__clear" data-cart-clear>Clear Cart</button>
-        </div>
+        <button
+          type="button"
+          class="cart-summary__cta"
+        >
+          Proceed to Checkout
+        </button>
+        <button
+          type="button"
+          class="cart-summary__clear"
+          data-cart-clear
+        >
+          Clear Cart
+        </button>
+      </div>
     </aside>
 
     <footer>
-        <div>&copy; 2026 OBLIVION</div>
-        <div>Terms &amp; Conditions</div>
+      <div>&copy; 2026 OBLIVION</div>
+      <div>Terms &amp; Conditions</div>
     </footer>
-</body>
+  </body>
 </html>
